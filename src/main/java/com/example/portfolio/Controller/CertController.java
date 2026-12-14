@@ -12,10 +12,6 @@ import org.springframework.web.bind.annotation.*;
 import java.io.IOException;
 import java.util.List;
 
-@CrossOrigin(origins = {
-        "${frontend.url}",
-        "${admin.url}"
-})
 @RestController
 @RequestMapping("/certs")
 public class CertController {
@@ -29,6 +25,10 @@ public class CertController {
         return service.getAllCert();
     }
 
+    @GetMapping("/{certId}")
+    public CertResponse getCertById(@PathVariable Long certId){
+        return service.getCertById(certId);
+    }
 
     @GetMapping("{certId}/images")
     public ResponseEntity<byte[]> getImage(@PathVariable Long certId) {

@@ -35,6 +35,18 @@ public interface CertRepo extends JpaRepository<Cert, Long> {
 """)
     List<CertResponse> findAllByDisplayOrder();
 
+    @Query("""
+ SELECT new com.example.portfolio.DTO.CertResponse(
+ c.certId,
+ c.certName,
+ c.displayOrder
+ )
+  FROM Cert c
+  WHERE c.certId = :certId
+""")
+    CertResponse findCertById(Long certId);
+
+
     @Modifying
     @Query("""
     UPDATE Cert c
@@ -42,7 +54,7 @@ public interface CertRepo extends JpaRepository<Cert, Long> {
     WHERE c.displayOrder >= :newPosition
       AND c.displayOrder < :oldPosition
 """)
-    void shiftOrdersUp(
+    void shiftOrdersBackward(
             @Param("newPosition") Long newPosition,
             @Param("oldPosition") Long oldPosition
     );
@@ -54,7 +66,7 @@ public interface CertRepo extends JpaRepository<Cert, Long> {
     WHERE c.displayOrder > :oldPosition
       AND c.displayOrder <= :newPosition
 """)
-    void shiftOrdersDown(
+    void shiftOrdersForward(
             @Param("oldPosition") Long oldPosition,
             @Param("newPosition") Long newPosition
     );

@@ -11,10 +11,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@CrossOrigin(origins = {
-        "${frontend.url}",
-        "${admin.url}"
-})
+
 @RestController
 @RequestMapping("/projects")
 public class ProjectController {
@@ -38,13 +35,13 @@ public class ProjectController {
         return service.getImage(projectId);
     }
 
-    @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PostMapping
     public ResponseEntity<String> addProject(@ModelAttribute ProjectDTO projectDTO) {
        return service.addProject(projectDTO);
     }
 
-    @PutMapping(path = "/{projectId}",consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<String> updateProject(@PathVariable Long projectId ,@ModelAttribute ProjectDTO projectDTO) {
+    @PutMapping(path = "/{projectId}")
+    public ResponseEntity<String> updateProject(@PathVariable Long projectId , @ModelAttribute ProjectDTO projectDTO) {
         return service.updateProject(projectId, projectDTO);
     }
 

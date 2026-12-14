@@ -39,6 +39,10 @@ public class CertService {
         return repo.findAllByDisplayOrder();
     }
 
+    public CertResponse getCertById(Long certId) {
+        return repo.findCertById(certId);
+    }
+
     private byte[] createToImage(byte[] pdfBytes) throws IOException {
 
         try (PDDocument document = Loader.loadPDF(pdfBytes)) {
@@ -99,13 +103,13 @@ public class CertService {
 
                 // Moving UP: 5 -> 1
                 // Shift positions 1,2,3,4 to 2,3,4,5
-                repo.shiftOrdersUp(newPosition, oldPosition);
+                repo.shiftOrdersBackward(newPosition, oldPosition);
 
             } else {
 
                 // Moving DOWN: 1 -> 5
                 // Shift positions 2,3,4,5 to 1,2,3,4
-                repo.shiftOrdersDown(oldPosition, newPosition);
+                repo.shiftOrdersForward(oldPosition, newPosition);
             }
 
         }

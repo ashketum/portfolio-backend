@@ -1,15 +1,15 @@
 package com.example.portfolio.DTO;
 
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
-import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.multipart.MultipartFile;
 
 @Getter
 @Setter
 @ToString
-@RestControllerAdvice
+@NoArgsConstructor
 public class CertDTO {
 
     private Long certId;
@@ -20,4 +20,17 @@ public class CertDTO {
     private MultipartFile certThumbnail;
 
     private MultipartFile certPdf;
+
+    public CertDTO(Long certId, String certName, Long displayOrder) {
+        this.certId = certId;
+        this.certName = certName;
+        this.displayOrder = displayOrder;
+    }
+
+    public CertDTO(Long certId, String certName, Long displayOrder, MultipartFile certPdf) {
+        this.certId = certId;
+        this.certName = certName;
+        this.displayOrder = displayOrder;
+        this.certPdf = certPdf;
+    }
 }

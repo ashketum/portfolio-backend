@@ -1,21 +1,14 @@
 package com.example.portfolio.DTO;
 
 
-import com.example.portfolio.Model.Image;
 import com.example.portfolio.Model.enums.ProjectType;
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Column;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.OneToOne;
-import lombok.Data;
-import lombok.Getter;
-import lombok.Setter;
-import org.springframework.web.bind.annotation.RestControllerAdvice;
+import lombok.*;
 import org.springframework.web.multipart.MultipartFile;
 
 @Getter
 @Setter
-@RestControllerAdvice
+@NoArgsConstructor
+@AllArgsConstructor
 public class ProjectDTO {
 
     private Long id;
@@ -30,5 +23,4 @@ public class ProjectDTO {
 
     private MultipartFile thumbnail;
     private String apkDownloadLink;
-
 }
